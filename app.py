@@ -4,6 +4,7 @@ Run locally:      python app.py
 Hugging Face:     create a Gradio Space and upload app.py, requirements.txt and src/
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -16,7 +17,8 @@ from docqa.ingest import chunk_pages, read_pdf
 from docqa.retrieve import VectorIndex, sentence_transformer_embedder
 
 embed = sentence_transformer_embedder()
-generate = Generator()
+# On a machine without a GPU, set DOCQA_MODEL=Qwen/Qwen2.5-0.5B-Instruct for faster (simpler) answers.
+generate = Generator(os.environ.get("DOCQA_MODEL", "Qwen/Qwen2.5-1.5B-Instruct"))
 
 
 def load_pdf(file, state):
