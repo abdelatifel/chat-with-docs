@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from docqa.answer import build_messages, cited_pages
+from docqa.answer import build_messages, cited_pages, source_line
 from docqa.ingest import Chunk, chunk_pages
 from docqa.retrieve import VectorIndex
 
@@ -46,3 +46,19 @@ def test_citations_map_to_pages_and_ignore_bad_numbers():
 def test_prompt_contains_numbered_sources_with_pages():
     msgs = build_messages("why?", [(Chunk("because", 12), 0.9)])
     assert "[1] (page 12) because" in msgs[1]["content"]
+
+
+def test_source_line_prefers_citations():
+    hits = [(Chunk("a", 4), 0.9), (Chunk("b", 7), 0.8)]
+    assert source_line("It is X [2].", hits) == "Source pages: 7"
+
+
+def test_source_line_falls_back_to_retrieved_pages():
+    hits = [(Chunk("a", 9), 0.9), (Chunk("b", 4), 0.8), (Chunk("c", 9), 0.7)]
+    assert source_line("GOVERN, MAP, MEASURE, and MANAGE.", hits) == "Based on passages from pages: 4, 9"
+
+
+def test_source_line_empty_when_not_found():
+    hits = [(Chunk("a", 4), 0.9)]
+    assert source_line("I could not find this information in the given text.", hits) == ""
+    assert source_line("I couldn't find it in the document.", hits) == ""

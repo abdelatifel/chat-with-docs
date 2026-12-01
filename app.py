@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 import gradio as gr
 
-from docqa.answer import Generator, build_messages, cited_pages
+from docqa.answer import Generator, build_messages, source_line
 from docqa.ingest import chunk_pages, read_pdf
 from docqa.retrieve import VectorIndex, sentence_transformer_embedder
 
@@ -37,9 +37,9 @@ def ask(question, history, index):
                           {"role": "assistant", "content": "Please upload a PDF first."}], ""
     hits = index.search(question, k=4)
     answer = generate(build_messages(question, hits))
-    pages = cited_pages(answer, hits)
-    if pages:
-        answer += "\n\nSource pages: " + ", ".join(str(p) for p in pages)
+    sources = source_line(answer, hits)
+    if sources:
+        answer += "\n\n" + sources
     return history + [{"role": "user", "content": question}, {"role": "assistant", "content": answer}], ""
 
 

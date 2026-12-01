@@ -29,6 +29,25 @@ def cited_pages(answer: str, hits: list[tuple[Chunk, float]]) -> list[int]:
     return pages
 
 
+_NOT_FOUND = re.compile(r"(could ?n[o']t find|not (?:found|mentioned|in the (?:document|text|sources))|no information)", re.I)
+
+
+def source_line(answer: str, hits: list[tuple[Chunk, float]]) -> str:
+    """The line shown under every answer.
+
+    Small models often ignore the instruction to cite [1], [2]. When that happens we
+    still show the pages of the passages the answer was generated from, and say so,
+    instead of showing nothing. A "couldn't find it" answer gets no pages.
+    """
+    if _NOT_FOUND.search(answer):
+        return ""
+    pages = cited_pages(answer, hits)
+    if pages:
+        return "Source pages: " + ", ".join(map(str, pages))
+    retrieved = sorted({c.page for c, _ in hits})
+    return "Based on passages from pages: " + ", ".join(map(str, retrieved))
+
+
 class Generator:
     def __init__(self, model_name: str = "Qwen/Qwen2.5-1.5B-Instruct"):
         import torch
