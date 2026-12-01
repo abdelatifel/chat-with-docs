@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docqa"
+version = "0.1.0"
+description = "Ask questions about a PDF and get answers with page citations (RAG with an open LLM)"
+requires-python = ">=3.10"
+dependencies = ["pypdf>=4.0", "numpy>=1.26"]
+
+[project.optional-dependencies]
+app = ["gradio>=4.40,<6", "sentence-transformers>=3.0", "transformers>=4.45", "torch>=2.3", "accelerate>=0.33"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
