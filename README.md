@@ -1,6 +1,6 @@
 # Chat with Your Documents
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/abdelatifel/chat-with-docs/blob/main/notebooks/colab_run.ipynb)
+[![tests](https://github.com/abdelatifel/chat-with-docs/actions/workflows/tests.yml/badge.svg)](https://github.com/abdelatifel/chat-with-docs/actions/workflows/tests.yml) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/abdelatifel/chat-with-docs/blob/main/notebooks/colab_run.ipynb)
 
 Upload a PDF, ask it questions, and get answers that tell you which page they came from.
 
